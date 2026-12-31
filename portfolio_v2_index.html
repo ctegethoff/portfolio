@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected product design and strategy work by Chris Tegethoff.">
+  <meta name="theme-color" content="#050505">
+  <title>Chris Tegethoff — Design Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Montserrat", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      --header-height: 80px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: #fff;
+      color: #111;
+      font-weight: 300;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    .site-header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: #050505;
+      color: #fff;
+    }
+    .header-inner {
+      display: flex;
+      width: 100%;
+      max-width: 1024px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-name, .resume-link {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .header-name {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .header-name:hover, .resume-link:hover { opacity: .72; }
+    .header-descriptor { display: none; }
+    .project-list {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      flex-direction: column;
+    }
+    .project-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 1024px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      isolation: isolate;
+      background: #d0d0d0;
+      color: inherit;
+      scroll-margin-top: var(--header-height);
+    }
+    .project-media {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .466s cubic-bezier(.85,0,.15,1);
+    }
+    .ftux-composition {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080b14;
+    }
+    .ftux-background-image, .ftux-background-video, .ftux-foreground-video {
+      position: absolute;
+      display: block;
+      object-fit: cover;
+    }
+    .ftux-background-image {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ftux-background-video {
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-position: 55% center;
+    }
+    .ftux-foreground-video {
+      z-index: 1;
+      top: 23.7%;
+      left: 35.6%;
+      width: 59.7%;
+      height: 43%;
+      object-fit: fill;
+      clip-path: polygon(0 6.3%, 100% 0, 98% 100%, 0 86%);
+    }
+    .ftux-composition[data-background-error="true"] .ftux-background-video,
+    .ftux-composition[data-background-error="true"] .ftux-background-image,
+    .ftux-composition[data-overlay-error="true"] .ftux-foreground-video { display: none; }
+    .project-link {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+    }
+    .media-loading, .media-error {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .media-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.35));
+      animation: spin .8s linear infinite;
+    }
+    .media-error {
+      background: rgba(0,0,0,.28);
+      color: #fff;
+      font-size: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .project-overlay {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: flex;
+      padding: 20px;
+      align-items: flex-end;
+      justify-content: flex-start;
+      background: rgba(0,0,0,.6);
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .project-card.is-active .project-overlay { opacity: 1; }
+    .project-copy { margin: 0; font-size: 24px; line-height: 1.4; }
+    .project-title {
+      display: block;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: normal;
+    }
+    .project-role {
+      display: block;
+      margin-top: -8px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: normal;
+    }
+    .case-study-prompt {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      color: #fff;
+      font-size: 32px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: opacity .3s ease, transform .466s cubic-bezier(.85,0,.15,1);
+    }
+    .project-card.is-active .case-study-prompt {
+      opacity: 1;
+      transform: translate(-50%,-50%) scale(1.1);
+    }
+    .project-control {
+      position: absolute;
+      z-index: 5;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 80px;
+      height: 80px;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: rgba(255,255,255,.35);
+      cursor: pointer;
+      transition: color .2s ease, opacity .2s ease;
+    }
+    .project-control svg { width: 48px; height: 48px; }
+    .project-control:hover, .project-card.is-active .project-control { color: #fff; }
+    .project-control.info-control { transform: translateY(8px); }
+    .video-control {
+      top: 50%;
+      right: auto;
+      bottom: auto;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      transform: translate(-50%,-50%);
+      background: rgba(0,0,0,.6);
+      color: #fff;
+    }
+    .video-control svg { width: 60px; height: 60px; }
+    .video-control.hidden-on-play { opacity: 0; pointer-events: none; }
+    .about-backdrop {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: flex;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .about-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .about-dialog {
+      position: relative;
+      display: flex;
+      width: min(700px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px;
+      align-items: center;
+      flex-direction: column;
+      border-radius: 12px;
+      background: #1a1a1a;
+      box-shadow: 0 10px 20px rgba(0,0,0,.5);
+      color: #fff;
+      font-size: 17px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .about-dialog img {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 20px;
+      border: 3px solid #666;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .about-dialog p { margin: 0 0 4px; text-align: left; }
+    .about-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      padding: 0 6px;
+      border: 0;
+      background: none;
+      color: #aaa;
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .about-close:hover { color: #fff; }
+    @media (hover: hover) and (pointer: fine) {
+      .project-card:hover .project-overlay { opacity: 1; }
+      .project-card:hover .project-media { transform: scale(1.05); }
+      .project-card:hover .case-study-prompt {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1.1);
+      }
+      .project-card:hover .project-control { color: #fff; }
+    }
+    @media (min-width: 768px) {
+      .header-descriptor { display: inline; }
+    }
+    @media (max-width: 767px) {
+      .header-name, .resume-link { font-size: 18px; }
+      .project-copy { font-size: 20px; }
+      .project-title { font-size: 28px; }
+      .project-role { margin-top: -6px; font-size: 17px; }
+      .project-card.is-active .project-copy { transform: scale(1.05); }
+      .case-study-prompt { font-size: 21px; }
+      .project-control {
+        right: 10px;
+        bottom: 10px;
+        width: 58px;
+        height: 58px;
+      }
+      .project-control svg { width: 34px; height: 34px; }
+      .video-control {
+        top: 50%;
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        width: 72px;
+        height: 72px;
+      }
+      .video-control svg { width: 46px; height: 46px; }
+      .about-backdrop { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+      .media-spinner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="about-open" class="header-name" type="button" aria-label="About Chris Tegethoff">
+        Chris Tegethoff <span class="header-descriptor">• Design Leader</span>
+      </button>
+      <a class="resume-link" href="https://drive.google.com/file/d/1CwOdg65N8-xMj_oM4ddnSk8Vm_TAFJul/view?usp=sharing" target="_blank" rel="noreferrer">Resume</a>
+    </div>
+  </header>
+  <main>
+    <div class="project-list" id="project-list"></div>
+  </main>
+  <div class="about-backdrop" id="about-backdrop" role="presentation">
+    <section class="about-dialog" role="dialog" aria-modal="true" aria-label="About Chris Tegethoff">
+      <button class="about-close" id="about-close" type="button" aria-label="Close About Me">×</button>
+      <img src="https://res.cloudinary.com/dr66vguof/image/upload/v1754503362/profile_chris_tegethoff_rjrjoe.webp" alt="Chris Tegethoff" loading="lazy" decoding="async">
+      <p>
+        I am a hands-on UX Design Leader with experience driving 0-to-1 product initiatives across TV,
+        desktop, mobile, and emerging platforms. Among my most impactful work was shaping Roku TV OS into
+        the #1-selling smart TV OS in North America while helping scale the platform from 9M to 70M+ active
+        accounts and growing annual streaming hours from 5.5B to 87.4B worldwide. I am currently focused on
+        developing AI-driven conversational experiences in life sciences.
+      </p>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const projects = [
+        {
+          id: "life-sciences",
+          title: "Conversational AI for Life Sciences",
+          role: "Product strategy, Conversational AI design, Research & validation",
+          href: "https://ctegethoff.github.io/portfolio/life_sciences_case_study.html",
+          media: "https://res.cloudinary.com/dr66vguof/video/upload/v1793200254/Life_sciences_thumbnail_hdxnst.mp4",
+          poster: "https://res.cloudinary.com/dr66vguof/image/upload/v1791144728/Life_sciences_lead_in_Image_d5ye9q.png",
+          kind: "video"
+        },
+        {
+          id: "FTUX-panel",
+          title: "Google Play FTUX",
+          role: "Design, motion, and strategy",
+          href: "https://ctegethoff.github.io/portfolio/ftux_process.html",
+          media: "https://res.cloudinary.com/dr66vguof/image/upload/v1797624582/Gamer_den_btheoh.webp",
+          overlayMedia: "https://res.cloudinary.com/dr66vguof/video/upload/v1796255257/after_pinned_rsaalb.webm",
+          kind: "image"
+        },
+        {
+          id: "roku-ad-platform-panel",
+          title: "Roku Ad Platform",
+          role: "Concept, motion, execution",
+          href: "ad_cs.html",
+          media: "https://res.cloudinary.com/dr66vguof/video/upload/v1753032345/ad_crawl_uvkeig_zdphac.mp4",
+          kind: "video"
+        },
+        {
+          id: "settings-video-panel",
+          title: "Settings Over Video",
+          role: "Design, new pattern development, research, rapid prototyping",
+          href: "settings_cs.html",
+          media: "https://res.cloudinary.com/dr66vguof/video/upload/v1753032345/settings_dkyc1y_snceyl.mp4",
+          kind: "video",
+          controllable: "play"
+        }
+      ];
+
+      const icons = {
+        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>',
+        pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>'
+      };
+
+      const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+
+      function renderProject(project, index) {
+        const article = document.createElement("article");
+        article.className = "project-card has-case-study";
+        article.id = project.id;
+        article.dataset.index = String(index);
+
+        let mediaMarkup;
+        if (project.overlayMedia) {
+          mediaMarkup = `
+            <div class="project-media ftux-composition">
+              <img class="ftux-background-image" data-media="${esc(project.media)}" alt="" aria-hidden="true">
+              <video class="ftux-foreground-video" data-overlay="${esc(project.overlayMedia)}" loop playsinline muted aria-hidden="true"></video>
+            </div>`;
+        } else {
+          mediaMarkup = `<video class="project-media main-video" data-media="${esc(project.media)}" loop playsinline muted preload="none" poster="${esc(project.poster || "")}" aria-label="${esc(project.title)} project preview"></video>`;
+        }
+
+        article.innerHTML = `
+          ${mediaMarkup}
+          <div class="media-loading" role="status" aria-label="Loading ${esc(project.title)} preview"><span class="media-spinner" aria-hidden="true"></span></div>
+          <a class="project-link" href="${esc(project.href)}" aria-label="View details for ${esc(project.title)}"></a>
+          <div class="project-overlay" aria-hidden="true">
+            <p class="project-copy">
+              <span class="project-title">${esc(project.title)}</span>
+              <span class="project-role">${esc(project.role)}</span>
+            </p>
+          </div>
+          <span class="case-study-prompt">Click for details</span>
+          ${project.controllable === "play" ? `<button type="button" class="project-control video-control" aria-label="Pause ${esc(project.title)} video">${icons.pause}</button>` : ""}
+          <button type="button" class="project-control info-control" aria-label="More information about ${esc(project.title)}" aria-pressed="false">${icons.info}</button>
+        `;
+
+        const video = article.querySelector(".main-video");
+        const image = article.querySelector(".ftux-background-image");
+        const overlayVideo = article.querySelector(".ftux-foreground-video");
+        const spinner = article.querySelector(".media-loading");
+        let mainSettled = false;
+        let overlaySettled = !overlayVideo;
+        let mainError = false;
+        let overlayError = false;
+
+        const finishLoading = () => {
+          if (mainSettled && overlaySettled) {
+            spinner.remove();
+            if (mainError && (!overlayVideo || overlayError)) {
+              const error = document.createElement("div");
+              error.className = "media-error";
+              error.setAttribute("role", "status");
+              error.textContent = "Preview unavailable";
+              article.append(error);
+            }
+          }
+        };
+        const markMainLoaded = () => { mainSettled = true; finishLoading(); };
+        const markMainError = () => { mainSettled = true; mainError = true; finishLoading(); };
+        const markOverlayLoaded = () => { overlaySettled = true; finishLoading(); };
+        const markOverlayError = () => {
+          overlaySettled = true;
+          overlayError = true;
+          article.querySelector(".ftux-composition").dataset.overlayError = "true";
+          finishLoading();
+        };
+
+        if (video) {
+          video.addEventListener("loadeddata", markMainLoaded, { once: true });
+          video.addEventListener("error", markMainError, { once: true });
+          video.addEventListener("play", () => updatePlaybackButton(article, true));
+          video.addEventListener("pause", () => updatePlaybackButton(article, false));
+        }
+        if (image) {
+          image.addEventListener("load", markMainLoaded, { once: true });
+          image.addEventListener("error", (event) => {
+            article.querySelector(".ftux-composition").dataset.backgroundError = "true";
+            markMainError(event);
+          }, { once: true });
+          overlayVideo.addEventListener("loadeddata", markOverlayLoaded, { once: true });
+          overlayVideo.addEventListener("error", markOverlayError, { once: true });
+        }
+
+        const loadMedia = () => {
+          if (article.dataset.loaded === "true") return;
+          article.dataset.loaded = "true";
+          if (video) {
+            video.src = project.media;
+            video.preload = "metadata";
+            video.load();
+            video.play().catch(() => {});
+          } else {
+            image.src = project.media;
+            overlayVideo.src = project.overlayMedia;
+            overlayVideo.preload = "metadata";
+            overlayVideo.load();
+            overlayVideo.play().catch(() => {});
+          }
+        };
+
+        const infoButton = article.querySelector(".info-control");
+        const overlay = article.querySelector(".project-overlay");
+        const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+        const setActive = (active) => {
+          article.classList.toggle("is-active", active);
+          overlay.setAttribute("aria-hidden", String(!active));
+          infoButton.setAttribute("aria-pressed", String(active));
+        };
+        article.addEventListener("mouseenter", () => { if (!touch) setActive(true); });
+        article.addEventListener("mouseleave", () => { if (!touch) setActive(false); });
+        infoButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (touch) setActive(!article.classList.contains("is-active"));
+          else window.location.assign(project.href);
+        });
+        article.querySelector(".project-link").addEventListener("click", () => {
+          if (project.id !== "life-sciences") {
+            sessionStorage.setItem("lastVisitedPanelId", project.id);
+            sessionStorage.setItem("lastScrollY", String(window.scrollY));
+          }
+        });
+        const playbackButton = article.querySelector(".video-control");
+        if (playbackButton) {
+          playbackButton.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+          });
+        }
+
+        article.loadProjectMedia = loadMedia;
+        return article;
+      }
+
+      function updatePlaybackButton(article, playing) {
+        const button = article.querySelector(".video-control");
+        if (!button) return;
+        button.classList.toggle("hidden-on-play", playing);
+        button.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${article.querySelector(".project-title").textContent} video`);
+        button.innerHTML = playing ? icons.pause : icons.play;
+      }
+
+      const list = document.getElementById("project-list");
+      projects.forEach((project, index) => list.append(renderProject(project, index)));
+
+      const cards = [...document.querySelectorAll(".project-card")];
+      cards[0].loadProjectMedia();
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.loadProjectMedia();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "300px 0px" });
+        cards.slice(1).forEach((card) => observer.observe(card));
+      } else {
+        cards.slice(1).forEach((card) => card.loadProjectMedia());
+      }
+
+      const aboutBackdrop = document.getElementById("about-backdrop");
+      const closeAbout = () => aboutBackdrop.classList.remove("is-open");
+      document.getElementById("about-open").addEventListener("click", () => aboutBackdrop.classList.add("is-open"));
+      document.getElementById("about-close").addEventListener("click", closeAbout);
+      aboutBackdrop.addEventListener("click", (event) => {
+        if (event.target === aboutBackdrop) closeAbout();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeAbout();
+      });
+
+      const lastPanelId = sessionStorage.getItem("lastVisitedPanelId");
+      if (lastPanelId) {
+        const lastPanel = document.getElementById(lastPanelId);
+        if (lastPanel) {
+          const y = Math.max(0, lastPanel.getBoundingClientRect().top + window.scrollY - 90);
+          window.scrollTo({ top: y, behavior: "instant" });
+        }
+        sessionStorage.removeItem("lastVisitedPanelId");
+        sessionStorage.removeItem("lastScrollY");
+      } else if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+      }
+    })();
+  </script>
+</body>
+</html>
