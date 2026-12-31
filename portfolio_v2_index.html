@@ -42,7 +42,7 @@
     .header-inner {
       display: flex;
       width: 100%;
-      max-width: 1024px;
+      max-width: 960px;
       height: 100%;
       margin: 0 auto;
       padding: 0 16px;
@@ -73,7 +73,7 @@
       position: relative;
       display: block;
       width: 100%;
-      max-width: 1024px;
+      max-width: 960px;
       overflow: hidden;
       aspect-ratio: 1;
       isolation: isolate;
@@ -86,7 +86,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .466s cubic-bezier(.85,0,.15,1);
+      transition: transform 316ms ease-in;
     }
     .ftux-composition {
       position: relative;
@@ -218,7 +218,6 @@
     }
     .project-control svg { width: 48px; height: 48px; }
     .project-control:hover, .project-card.is-active .project-control { color: #fff; }
-    .project-control.info-control { transform: translateY(8px); }
     .video-control {
       top: 50%;
       right: auto;
@@ -256,12 +255,27 @@
       align-items: center;
       flex-direction: column;
       border-radius: 12px;
-      background: #1a1a1a;
+      background: #fff;
       box-shadow: 0 10px 20px rgba(0,0,0,.5);
-      color: #fff;
+      color: #171717;
       font-size: 17px;
       line-height: 1.6;
       text-align: center;
+      transform: scale(.9);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .about-backdrop.is-open .about-dialog { transform: scale(1); }
+    .about-dialog > img,
+    .about-dialog > p,
+    .about-dialog > .about-close {
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+    .about-backdrop.is-open .about-dialog > img,
+    .about-backdrop.is-open .about-dialog > p,
+    .about-backdrop.is-open .about-dialog > .about-close {
+      opacity: 1;
+      transition-delay: .35s;
     }
     .about-dialog img {
       width: 150px;
@@ -279,15 +293,15 @@
       padding: 0 6px;
       border: 0;
       background: none;
-      color: #aaa;
+      color: #666;
       font-size: 34px;
       line-height: 1;
       cursor: pointer;
     }
-    .about-close:hover { color: #fff; }
+    .about-close:hover { color: #111; }
     @media (hover: hover) and (pointer: fine) {
       .project-card:hover .project-overlay { opacity: 1; }
-      .project-card:hover .project-media { transform: scale(1.05); }
+      .project-card:hover .project-media { transform: scale(1.03); }
       .project-card:hover .case-study-prompt {
         opacity: 1;
         transform: translate(-50%,-50%) scale(1.1);
@@ -326,6 +340,7 @@
       *, *::before, *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
       }
       .media-spinner { animation: none; }
     }
@@ -363,16 +378,15 @@
           id: "life-sciences",
           title: "Conversational AI for Life Sciences",
           role: "Product strategy, Conversational AI design, Research & validation",
-          href: "https://ctegethoff.github.io/portfolio/life_sciences_case_study.html",
+          href: "https://ctegethoff.github.io/portfolio/ls_detail_page.html",
           media: "https://res.cloudinary.com/dr66vguof/video/upload/v1793200254/Life_sciences_thumbnail_hdxnst.mp4",
-          poster: "https://res.cloudinary.com/dr66vguof/image/upload/v1791144728/Life_sciences_lead_in_Image_d5ye9q.png",
           kind: "video"
         },
         {
           id: "FTUX-panel",
           title: "Google Play FTUX",
           role: "Design, motion, and strategy",
-          href: "https://ctegethoff.github.io/portfolio/ftux_process.html",
+          href: "https://ctegethoff.github.io/portfolio/gpg_detail_page.html",
           media: "https://res.cloudinary.com/dr66vguof/image/upload/v1797624582/Gamer_den_btheoh.webp",
           overlayMedia: "https://res.cloudinary.com/dr66vguof/video/upload/v1796255257/after_pinned_rsaalb.webm",
           kind: "image"
@@ -381,7 +395,7 @@
           id: "roku-ad-platform-panel",
           title: "Roku Ad Platform",
           role: "Concept, motion, execution",
-          href: "ad_cs.html",
+          href: "https://ctegethoff.github.io/portfolio/ads_detail_page.html",
           media: "https://res.cloudinary.com/dr66vguof/video/upload/v1753032345/ad_crawl_uvkeig_zdphac.mp4",
           kind: "video"
         },
@@ -389,7 +403,7 @@
           id: "settings-video-panel",
           title: "Settings Over Video",
           role: "Design, new pattern development, research, rapid prototyping",
-          href: "settings_cs.html",
+          href: "https://ctegethoff.github.io/portfolio/settings_detail_page.html",
           media: "https://res.cloudinary.com/dr66vguof/video/upload/v1753032345/settings_dkyc1y_snceyl.mp4",
           kind: "video",
           controllable: "play"
@@ -397,7 +411,6 @@
       ];
 
       const icons = {
-        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>',
         pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>',
         play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>'
       };
@@ -420,7 +433,7 @@
               <video class="ftux-foreground-video" data-overlay="${esc(project.overlayMedia)}" loop playsinline muted aria-hidden="true"></video>
             </div>`;
         } else {
-          mediaMarkup = `<video class="project-media main-video" data-media="${esc(project.media)}" loop playsinline muted preload="none" poster="${esc(project.poster || "")}" aria-label="${esc(project.title)} project preview"></video>`;
+          mediaMarkup = `<video class="project-media main-video" data-media="${esc(project.media)}" loop playsinline muted preload="none" aria-label="${esc(project.title)} project preview"></video>`;
         }
 
         article.innerHTML = `
@@ -435,7 +448,6 @@
           </div>
           <span class="case-study-prompt">Click for details</span>
           ${project.controllable === "play" ? `<button type="button" class="project-control video-control" aria-label="Pause ${esc(project.title)} video">${icons.pause}</button>` : ""}
-          <button type="button" class="project-control info-control" aria-label="More information about ${esc(project.title)}" aria-pressed="false">${icons.info}</button>
         `;
 
         const video = article.querySelector(".main-video");
@@ -502,27 +514,17 @@
           }
         };
 
-        const infoButton = article.querySelector(".info-control");
         const overlay = article.querySelector(".project-overlay");
         const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
         const setActive = (active) => {
           article.classList.toggle("is-active", active);
           overlay.setAttribute("aria-hidden", String(!active));
-          infoButton.setAttribute("aria-pressed", String(active));
         };
         article.addEventListener("mouseenter", () => { if (!touch) setActive(true); });
         article.addEventListener("mouseleave", () => { if (!touch) setActive(false); });
-        infoButton.addEventListener("click", (event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          if (touch) setActive(!article.classList.contains("is-active"));
-          else window.location.assign(project.href);
-        });
         article.querySelector(".project-link").addEventListener("click", () => {
-          if (project.id !== "life-sciences") {
-            sessionStorage.setItem("lastVisitedPanelId", project.id);
-            sessionStorage.setItem("lastScrollY", String(window.scrollY));
-          }
+          sessionStorage.setItem("lastVisitedPanelId", project.id);
+          sessionStorage.setItem("lastScrollY", String(window.scrollY));
         });
         const playbackButton = article.querySelector(".video-control");
         if (playbackButton) {
